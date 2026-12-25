@@ -83,6 +83,9 @@ jobs:
           chmod +x ~/test-toolchain.sh
       - name: Run Tests on Android Emulator
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d  # v2.38.0
+        env:
+          # Emulator 37.3.10.0 rejects `-accel off` on Linux runners without KVM unless opted in.
+          ANDROID_I_WANT_MY_TCG: "yes"
         with:
           api-level: 29
           arch: x86_64
