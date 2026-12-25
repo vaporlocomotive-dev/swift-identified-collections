@@ -9,12 +9,17 @@ on:
       - '*'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: macOS
     runs-on: macos-26
     steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      with:
+        persist-credentials: false
     - name: Select Xcode 26.5
       run: sudo xcode-select -s /Applications/Xcode_26.5.app
     - name: Run tests
@@ -29,7 +34,9 @@ jobs:
     runs-on: ubuntu-latest
     container: swift:${{ matrix.swift }}
     steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      with:
+        persist-credentials: false
     - name: Run tests
       run: swift test --parallel
     - name: Run tests (release)
@@ -40,9 +47,11 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
       - name: Install Swift
-        uses: tayloraswift/swift-install-action@master
+        uses: tayloraswift/swift-install-action@bdad975ee8ddd00a82a9c48a98a8498ef47984b4  # 1.3.0
         with:
           swift-prefix: "swift-6.0.2-release/ubuntu2204/swift-6.0.2-RELEASE"
           swift-id: "swift-6.0.2-RELEASE-ubuntu22.04"
@@ -73,7 +82,7 @@ jobs:
 
           chmod +x ~/test-toolchain.sh
       - name: Run Tests on Android Emulator
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d  # v2.38.0
         with:
           api-level: 29
           arch: x86_64
